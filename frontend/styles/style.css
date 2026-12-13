@@ -1,0 +1,338 @@
+/* 
+=========================================
+ГЛАВНАЯ СТРАНИЦА
+=========================================
+ */
+
+body.home-page {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #1a1109; 
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* ---------- ШАПКА ---------- */
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo-link {
+    display: flex;
+    align-items: center;
+    transition: transform 0.2s;
+}
+
+.logo-link:hover {
+    transform: scale(1.1);
+}
+
+.logo-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%; 
+    object-fit: cover;
+    border: 2px solid #f1c40f; 
+    box-shadow: 0 0 10px rgba(241, 196, 15, 0.5);
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-link {
+    color: #f4ead5;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    padding: 6px 4px;
+    position: relative;
+    transition: color 0.3s;
+}
+
+.nav-link:hover {
+    color: #ffffff;
+}
+
+.nav-link.active {
+    color: #f1c40f;
+}
+
+.nav-link.active::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: #f1c40f;
+}
+
+.btn-login {
+    background-color: #f1c40f;
+    color: #2c3e50 !important;
+    padding: 8px 22px;
+    border-radius: 20px;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.btn-login:hover {
+    background-color: #ffd633;
+    transform: translateY(-2px);
+}
+
+
+
+
+
+
+
+/* ---------- ЦЕНТРАЛЬНЫЙ БЛОК ---------- */
+.hero-road {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 40px 20px;
+    overflow: hidden; 
+}
+
+/* Боковые блоки */
+.side {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    background-size: cover;
+    background-position: center;
+    z-index: 1;
+}
+
+.dirt-side {
+    left: 0;
+    background-image: url('../images/gryaz.png');
+    background-position: top center; 
+    mask-image: linear-gradient(to right, black 30%, transparent 100%);
+}
+
+.prince-side {
+    right: 0;
+    background-image: url('../images/knyaz.png');
+    background-position: top center;
+    mask-image: linear-gradient(to left, black 30%, transparent 100%);
+}
+
+
+/* Центральный контент */
+
+.hero-title {
+    font-size: 64px;
+    font-weight: 900;
+    margin: 0 0 20px;
+    color: #f1c40f;
+    letter-spacing: 2px;
+}
+
+.hero-subtitle {
+    font-size: 22px;
+    line-height: 1.6;
+    color: #f4ead5;
+    margin: 0;
+    text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.9);
+    font-weight: 500;
+}
+.hero-content {
+    position: relative;
+    text-align: center;
+    max-width: 800px;
+    z-index: 3;
+    padding: 40px 60px;
+    
+    background-color: rgba(15, 15, 15, 0.85); 
+    border-radius: 20px; 
+}
+
+
+
+
+
+
+
+
+
+
+/* ---------- НИЖНИЙ БЛОК ---------- */
+.cta-footer {
+    text-align: center;
+    padding: 25px 20px 40px;
+    background: rgba(0, 0, 0, 0.8);
+    position: relative;
+    z-index: 10;
+}
+
+.cta-footer p {
+    font-size: 20px;
+    color: #f4ead5;
+    margin: 0;
+}
+
+.cta-link {
+    color: #f1c40f;
+    font-weight: bold;
+    text-decoration: none;
+    border-bottom: 2px dashed #f1c40f;
+    transition: color 0.3s, border-color 0.3s;
+}
+
+.cta-link:hover {
+    color: #ffffff;
+    border-color: #ffffff;
+}
+
+/* 
+=========================================
+АНКЕТИРОВАНИЕ
+========================================= 
+*/
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background: black; 
+    border: 1px solid #f1c40f; 
+    border-radius: 16px;
+    padding: 40px;
+    width: 100%;
+    max-width: 450px;
+    position: relative;
+    box-shadow: 0 0 30px rgba(241, 196, 15, 0.15);
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+}
+
+.modal-overlay.active .modal-content {
+    transform: translateY(0);
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: #f1c40f;
+    font-size: 30px;
+    cursor: pointer;
+    transition: color 0.3s, transform 0.2s;
+}
+
+.modal-close:hover {
+    color: #ffffff;
+    transform: scale(1.2);
+}
+
+/* Заголовки в окне */
+.modal-title {
+    color: #f1c40f;
+    text-align: center;
+    font-size: 28px;
+    margin-top: 0;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.modal-subtitle {
+    color: #a0a0a0;
+    text-align: center;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.modal-form .form-group {
+    margin-bottom: 20px;
+}
+
+.modal-form label {
+    display: block;
+    color: #f4ead5;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.modal-form input,
+.modal-form select {
+    width: 100%;
+    padding: 12px 15px;
+    background: #2a2a2a;
+    border: 1px solid #444;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 16px;
+    font-family: inherit;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    box-sizing: border-box;
+}
+
+.modal-form input:focus,
+.modal-form select:focus {
+    outline: none;
+    border-color: #f1c40f;
+    box-shadow: 0 0 8px rgba(241, 196, 15, 0.3);
+}
+
+/* Кнопка отправки */
+.btn-submit {
+    width: 100%;
+    padding: 14px;
+    background: #f1c40f;
+    color: #111;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+}
+
+.btn-submit:hover {
+    background: #ffd633;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(241, 196, 15, 0.4);
+}
