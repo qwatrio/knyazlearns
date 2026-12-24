@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Из Грязи в Князи — Карта 3</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/map.css">
+</head>
+
+<body class="map-page" data-map="3">
+
+    <header class="site-header">
+        <a href="../index.html" class="logo-link">
+            <img src="images/logo.png" alt="Логотип" class="logo-icon">
+        </a>
+        <nav class="main-nav">
+            <a href="../index.html" class="nav-link">Главная</a>
+            <a href="map3.html" class="nav-link active">Карта</a>
+            <div class="map-info-wrapper">
+                <button class="info-btn" id="infoBtn" title="О карте" type="button">i</button>
+                <div class="map-info-panel" id="mapInfoPanel" hidden>
+                    <button class="info-panel-close" id="infoPanelClose" type="button">&times;</button>
+                    <div id="mapTheoryText"></div>
+                </div>
+            </div>
+            <a href="#" class="nav-link btn-login">Войти</a>
+        </nav>
+    </header>
+
+    <main class="map-wrapper">
+        <div class="map-container" id="mapContainer">
+            <img src="images/third.png" alt="Карта: Риски и портфель" class="map-image">
+
+            <!-- Точки-квесты под third.png -->
+            <button class="map-point" data-quest="1" style="left: 15.9%; top: 74.8%;">
+                <span class="point-number">1</span>
+            </button>
+            <button class="map-point" data-quest="2" style="left: 41.1%; top: 58.6%;">
+                <span class="point-number">2</span>
+            </button>
+            <button class="map-point locked" data-quest="3" style="left: 66.0%; top: 79.0%;">
+                <span class="point-number">3</span>
+            </button>
+            <button class="map-point locked" data-quest="4" style=" left: 76.4%; top: 42.4%;">
+                <span class="point-number">4</span>
+            </button>
+        </div>
+    </main>
+
+    <!-- Модальное окно вопроса -->
+    <div class="modal-overlay" id="questionModal">
+        <div class="modal-content question-modal">
+            <button class="modal-close" id="modalClose">&times;</button>
+
+            <div class="quest-progress">
+                <span id="questTitle">Квест 1</span>
+                <span id="questionCounter">Вопрос 1 / 5</span>
+            </div>
+
+            <h2 class="modal-title" id="questionText">Текст вопроса</h2>
+
+            <form id="questionForm" class="question-form">
+                <div id="answersContainer" class="answers-container"></div>
+            </form>
+
+            <div class="modal-footer">
+                <button type="button" class="btn-submit" id="checkBtn">Проверить</button>
+                <button type="button" class="btn-secondary" id="nextBtn" hidden>Далее</button>
+            </div>
+
+            <div class="feedback" id="feedback" hidden></div>
+        </div>
+    </div>
+
+    <!-- Модальное окно завершения квеста -->
+    <div class="modal-overlay" id="questCompleteModal">
+        <div class="modal-content">
+            <h2 class="modal-title">Квест пройден!</h2>
+            <p class="modal-subtitle" id="questResultText"></p>
+            <button type="button" class="btn-submit" id="questCompleteClose">На карту</button>
+        </div>
+    </div>
+
+    <template id="mapTheoryTemplate">
+        <h3>Блок: Риски и портфель</h3>
+        <p>Риск – это возможность того, что что-то пойдет не по плану и приведет к потере денег. Он есть везде: в бизнесе, инвестициях, даже в личных решениях. Например, можно купить некачественный товар или потратить деньги на ненужное. Риски бывают разные: личные (потеря работы, болезни), семейные (непредвиденные траты), рыночные (падение цен акций), инфляционные (рост цен) и валютные (изменение курса валют). Умение распознавать риски помогает избежать ошибок. Финансово грамотный человек не боится рисков – он просто умеет их оценивать и заранее готовит запасной план.</p>
+        <p>Даже в обычной жизни есть финансовые риски. Например, можно потерять источник дохода, заболеть, сломать технику или потратить больше, чем планировал. Иногда возникают непредвиденные расходы – ремонт, лекарства, повышение цен. Все это может нарушить семейный бюджет. Чтобы избежать проблем, важно следить за расходами и иметь резервный фонд. Полезно также не брать ненужные кредиты и всегда проверять условия покупки. Семья, которая планирует бюджет и имеет сбережения, легче справляется с трудностями и быстрее восстанавливает стабильность.</p>
+        <p>Инвестиционный портфель – это набор разных вложений, как покупка фруктов в разных ящиках: даже если один «фрукт» или «ящик» испортится, остальные сохранятся. Такой подход называется диверсификацией. В портфеле можно сочетать надежные и рискованные активы: например, депозит, облигации и акции. Тогда даже если одна часть временно «проседает», другая компенсирует убытки. Цель – найти баланс между стабильностью и доходом. Для школьника аналогия проста: не стоит тратить все деньги на один проект, лучше разделить их – часть отложить, часть вложить, часть потратить на развитие. Так формируется финансовая устойчивость и уверенность в будущем.</p>
+        <p>Прежде чем инвестировать, нужно учитывать несколько факторов: Цель – зачем ты вкладываешь (например, накопить на обучение). Срок – на сколько лет планируется вложение. Риск – сколько готов потерять, если что-то пойдет не так. Экономическая ситуация – как ведет себя рынок, растут ли цены и ставки. Инвестиции требуют знаний и терпения. Бывает, что прибыль не появляется сразу, и нужно подождать. Главное – не принимать решения на эмоциях. Финансово грамотный человек всегда думает наперед: «А если цены упадут? Что я сделаю?» Такой подход делает инвестиции осознанными и безопасными.</p>
+    </template>
+
+    <script src="js/map.js"></script>
+</body>
+
+</html>

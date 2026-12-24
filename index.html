@@ -1,35 +1,29 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Из Грязи в Князи — Главная</title>
-    <link rel="icon" type="image/png" href="frontend/images/favicon.ico">
-    <link rel="stylesheet" href="frontend/styles/style.css">
-    <script src="frontend/scripts/modal.js"></script>
+    <link rel="icon" type="image/png" href="frontend/images/logo.ico">
+    <link rel="stylesheet" href="frontend/css/style.css">
 </head>
+
 <body class="home-page">
 
-
-
-
-<!--- шапка -->
+    <!-- шапка -->
     <header class="site-header">
         <a href="index.html" class="logo-link" title="На главную">
-            <img src="frontend/images/favicon.png" alt="Логотип" class="logo-icon">
+            <img src="frontend/images/logo.png" alt="Логотип" class="logo-icon">
         </a>
         <nav class="main-nav">
             <a href="index.html" class="nav-link active">Главная</a>
-            <a href="#" class="nav-link">Обзор Карты</a>
+            <a href="frontend/map.html" class="nav-link">Обзор Карты</a>
             <a href="#" class="nav-link btn-login" id="openModalBtn">Войти</a>
         </nav>
     </header>
 
-
-
-
-
-<!--- тело -->
+    <!-- тело -->
     <main class="hero-road">
         <div class="side prince-side">
             <div class="image-overlay"></div>
@@ -45,32 +39,20 @@
         </div>
     </main>
 
-
-
-
-
-
-<!--- подвал сайта -->
+    <!-- подвал сайта -->
     <footer class="cta-footer">
         <p>Для того, чтобы начать путешествие <a href="#" class="cta-link" id="openModalLink">зарегистрируйтесь!</a></p>
     </footer>
 
-
-
-
-
-
-
-
-<!--- анкета -->
+    <!-- анкета -->
     <div class="modal-overlay" id="anketaModal">
         <div class="modal-content">
-            <button class="modal-close" id="closeModalBtn">&times;</button>
-            
+            <button class="modal-close" id="closeModalBtn" type="button">&times;</button>
+
             <h2 class="modal-title">Анкета участника</h2>
             <p class="modal-subtitle">Заполни данные, чтобы получить доступ к карте</p>
 
-            <form action="frontend/pages/anketa.html" method="GET" class="modal-form">
+            <form method="GET" class="modal-form" id="anketaForm">
                 <div class="form-group">
                     <label for="username">Ваше имя:</label>
                     <input type="text" id="username" name="username" placeholder="Введите ваше имя" required>
@@ -96,13 +78,22 @@
                     </select>
                 </div>
 
+                <div class="form-group">
+                    <label for="login">Логин:</label>
+                    <input type="text" id="login" name="login" placeholder="Придумайте логин" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Пароль:</label>
+                    <input type="password" id="password" name="password" placeholder="Придумайте пароль" minlength="6" required>
+                </div>
+
                 <button type="submit" class="btn-submit">Начать путешествие</button>
             </form>
         </div>
     </div>
 
-
-
-
+    <script src="frontend/js/modal.js"></script>
 </body>
+
 </html>

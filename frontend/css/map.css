@@ -1,0 +1,361 @@
+/* =========================================
+   СТРАНИЦА КАРТЫ
+========================================= */
+body.map-page {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #1a1109;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+.map-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+}
+
+.map-container {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
+}
+
+.map-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+/* ---------- Точки на карте ---------- */
+.map-point {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #f1c40f, #d4a00a);
+    border: 3px solid #fff8e1;
+    color: #1a1109;
+    font-weight: 900;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 0 0 rgba(241, 196, 15, 0.7);
+    animation: pointPulse 2s infinite;
+    transition: transform 0.2s, background 0.3s;
+    z-index: 5;
+}
+
+.map-point:hover {
+    transform: translate(-50%, -50%) scale(1.15);
+}
+
+.map-point.locked {
+    background: linear-gradient(145deg, #555, #333);
+    border-color: #888;
+    color: #aaa;
+    cursor: not-allowed;
+    animation: none;
+    box-shadow: none;
+}
+
+.map-point.completed {
+    background: linear-gradient(145deg, #2ecc71, #27ae60);
+    border-color: #eafff0;
+    animation: none;
+}
+
+.map-point.completed::after {
+    content: "✓";
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #fff;
+    color: #27ae60;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+@keyframes pointPulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(241, 196, 15, 0.7);
+    }
+
+    70% {
+        box-shadow: 0 0 0 18px rgba(241, 196, 15, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(241, 196, 15, 0);
+    }
+}
+
+/* =========================================
+   МОДАЛКА ВОПРОСА
+========================================= */
+
+.question-modal {
+    max-width: 620px;
+    background: #111;
+    border: 1px solid #f1c40f;
+    border-radius: 16px;
+    padding: 30px 35px;
+    color: #f4ead5;
+    box-shadow: 0 0 40px rgba(241, 196, 15, 0.25);
+    max-height: 90vh;
+    overflow-y: auto;
+    backdrop-filter: blur(8px);
+}
+
+.quest-progress {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #a0a0a0;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.question-modal .modal-title {
+    font-size: 22px;
+    line-height: 1.4;
+    text-align: left;
+    text-transform: none;
+    letter-spacing: 0;
+    color: #f4ead5;
+    margin: 0 0 22px;
+    backdrop-filter: blur(8px);
+}
+
+/* ---------- Варианты ответов ---------- */
+.answers-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.answer-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    background: #1e1e1e;
+    border: 1px solid #333;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.answer-option:hover {
+    border-color: #f1c40f;
+    background: #262218;
+}
+
+.answer-option input[type="radio"],
+.answer-option input[type="checkbox"] {
+    margin-top: 3px;
+    accent-color: #f1c40f;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.answer-option span {
+    font-size: 15px;
+    line-height: 1.4;
+    color: #f4ead5;
+}
+
+.answer-option.correct {
+    border-color: #2ecc71;
+    background: rgba(46, 204, 113, 0.12);
+}
+
+.answer-option.wrong {
+    border-color: #e74c3c;
+    background: rgba(231, 76, 60, 0.12);
+}
+
+.answer-option.disabled {
+    pointer-events: none;
+    opacity: 0.85;
+}
+
+/* ---------- Нижняя часть модалки ---------- */
+.modal-footer {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+}
+
+.btn-secondary {
+    padding: 12px 24px;
+    background: transparent;
+    color: #f1c40f;
+    border: 1px solid #f1c40f;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+}
+
+.btn-secondary:hover {
+    background: #f1c40f;
+    color: #111;
+}
+
+.question-modal .btn-submit {
+    width: auto;
+    padding: 12px 32px;
+    margin-top: 0;
+}
+
+/* ---------- Фидбек ---------- */
+.feedback {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.feedback.success {
+    background: rgba(46, 204, 113, 0.15);
+    border: 1px solid #2ecc71;
+    color: #a8f0c6;
+}
+
+.feedback.error {
+    background: rgba(231, 76, 60, 0.15);
+    border: 1px solid #e74c3c;
+    color: #ffb3ab;
+}
+
+/* аккуратный скроллбар для длинных текстов */
+.theory-modal::-webkit-scrollbar {
+    width: 8px;
+}
+
+.theory-modal::-webkit-scrollbar-thumb {
+    background: #f1c40f;
+    border-radius: 4px;
+}
+
+/* ---------- Кнопка "i" и панель под ней ---------- */
+.map-info-wrapper {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.info-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2px solid #f1c40f;
+    background: transparent;
+    color: #f1c40f;
+    font-size: 18px;
+    font-weight: 900;
+    font-style: italic;
+    font-family: Georgia, serif;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, color 0.2s, transform 0.2s;
+    
+}
+
+.info-btn:hover {
+    background: #f1c40f;
+    color: #1a1109;
+    transform: scale(1.08);
+}
+
+/* Панель */
+.map-info-panel {
+    position: absolute;
+    top: calc(100% + 14px);
+    right: 0;
+    width: 380px;
+    max-height: 70vh;
+    overflow-y: auto;
+    background: #111;
+    border: 1px solid #f1c40f;
+    border-radius: 12px;
+    padding: 20px 22px;
+    color: #f4ead5;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+    z-index: 200;
+}
+
+.map-info-panel[hidden] {
+    display: none;
+}
+
+.info-panel-close {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    background: none;
+    border: none;
+    color: #f1c40f;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.info-panel-close:hover {
+    color: #fff;
+}
+
+.map-info-panel h3 {
+    color: #f1c40f;
+    margin: 0 0 12px;
+    font-size: 18px;
+    padding-right: 24px;
+}
+
+.map-info-panel p {
+    font-size: 14px;
+    line-height: 1.55;
+    margin: 0 0 10px;
+    color: #e8dfc9;
+    text-align: justify;
+}
+
+.map-info-panel p:last-child {
+    margin-bottom: 0;
+}
+
+.map-info-panel::-webkit-scrollbar {
+    width: 6px;
+}
+
+.map-info-panel::-webkit-scrollbar-thumb {
+    background: #f1c40f;
+    border-radius: 3px;
+}

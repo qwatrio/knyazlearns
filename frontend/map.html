@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Из Грязи в Князи — Карта 1</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/map.css">
+</head>
+
+<body class="map-page">
+
+    <header class="site-header">
+        <a href="../index.html" class="logo-link">
+            <img src="images/logo.png" alt="Логотип" class="logo-icon">
+        </a>
+        <nav class="main-nav">
+            <a href="../index.html" class="nav-link">Главная</a>
+            <a href="map.html" class="nav-link active">Карта</a>
+            <div class="map-info-wrapper">
+                <button class="info-btn" id="infoBtn" title="О карте" type="button">i</button>
+                <div class="map-info-panel" id="mapInfoPanel" hidden>
+                    <button class="info-panel-close" id="infoPanelClose" type="button">&times;</button>
+                    <div id="mapTheoryText"></div>
+                </div>
+            </div>
+            <a href="#" class="nav-link btn-login">Войти</a>
+        </nav>
+    </header>
+
+    <main class="map-wrapper">
+        <div class="map-container" id="mapContainer">
+            <img src="images/first.png" alt="Карта: Основы бюджета" class="map-image">
+
+            <!-- Точки-квесты (координаты в % — подгоните под свою картинку) -->
+            <button class="map-point" data-quest="1" style="left: 11.7%; top: 61.3%;">
+                <span class="point-number">1</span>
+            </button>
+            <button class="map-point" data-quest="2" style="left: 37.2%; top: 74.5%;">
+                <span class="point-number">2</span>
+            </button>
+            <button class="map-point locked" data-quest="3" style="left: 57.3%; top: 40.5%;">
+                <span class="point-number">3</span>
+            </button>
+            <button class="map-point locked" data-quest="4" style="left: 84.1%; top: 34.6%;">
+                <span class="point-number">4</span>
+            </button>
+        </div>
+    </main>
+
+    <!-- Модальное окно вопроса -->
+    <div class="modal-overlay" id="questionModal">
+        <div class="modal-content question-modal">
+            <button class="modal-close" id="modalClose">&times;</button>
+
+            <div class="quest-progress">
+                <span id="questTitle">Квест 1</span>
+                <span id="questionCounter">Вопрос 1 / 5</span>
+            </div>
+
+            <h2 class="modal-title" id="questionText">Текст вопроса</h2>
+
+            <form id="questionForm" class="question-form">
+                <div id="answersContainer" class="answers-container"></div>
+            </form>
+
+            <div class="modal-footer">
+                <button type="button" class="btn-submit" id="checkBtn">Проверить</button>
+                <button type="button" class="btn-secondary" id="nextBtn" hidden>Далее</button>
+            </div>
+
+            <div class="feedback" id="feedback" hidden></div>
+        </div>
+    </div>
+
+    <!-- Модальное окно завершения квеста -->
+    <div class="modal-overlay" id="questCompleteModal">
+        <div class="modal-content">
+            <h2 class="modal-title">Квест пройден!</h2>
+            <p class="modal-subtitle" id="questResultText"></p>
+            <button type="button" class="btn-submit" id="questCompleteClose">На карту</button>
+        </div>
+    </div>
+    </div>
+    <template id="mapTheoryTemplate">
+        <h3>Основы бюджета</h3>
+        <p>Бюджет – это план, который помогает правильно распределять деньги. Он показывает, откуда приходят доходы и на что уходят расходы. Без бюджета легко потратить больше, чем зарабатываешь. Семейный или личный бюджет помогает контролировать финансы, достигать целей и не попадать в долги. Например, если ты получаешь карманные деньги, ты можешь записывать, сколько потратил на еду, транспорт или развлечения. Так ты поймёшь, где можно сэкономить. Бюджет нужен не только семьям, но и государству, компаниям и даже школьным проектам – ведь управление деньгами важно везде. Главное правило бюджета – тратить меньше, чем зарабатываешь, и оставлять часть средств на сбережения и непредвиденные ситуации.</p>
+    </template>
+    <script src="js/map.js"></script>
+</body>
+
+</html>
