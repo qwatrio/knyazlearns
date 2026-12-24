@@ -18,7 +18,7 @@ const MAPS = {
                     ]
                 },
                 {
-                    text: "Соедини элементы в соответствии с примерами. (Пока выберите правильные пары)",
+                    text: "Выбери верное соответствие",
                     type: "single",
                     options: [
                         { text: "Расход → Коммунальные услуги", correct: true },
@@ -68,7 +68,7 @@ const MAPS = {
                     ]
                 },
                 {
-                    text: "Соедини элементы в соответствии с примерами. (Выберите правильные пары)",
+                    text: "Выберите правильное соответствие",
                     type: "single",
                     options: [
                         { text: "Обязательный расход → Квартплата", correct: true },
@@ -77,7 +77,7 @@ const MAPS = {
                     ]
                 },
                 {
-                    text: "Расположи шаги составления бюджета (выберите правильный порядок):",
+                    text: "Выберите правильный порядок",
                     type: "single",
                     options: [
                         { text: "Поставить цель → Оптимизировать расходы → Максимизировать доходы", correct: true },
@@ -855,7 +855,6 @@ const QUESTS = MAPS[mapId] || MAPS[1];
 let currentQuestId = null;
 let currentQuestionIndex = 0;
 let correctAnswersCount = 0;
-let lockedQuests = new Set([3, 4]); // 3 и 4 закрыты изначально
 
 /* =========================================
    DOM
@@ -1017,7 +1016,21 @@ function finishQuest() {
 
     questCompleteModal.classList.add("active");
 }
+function unlockNextQuest() {
+    const point = document.querySelector(`.map-point[data-quest="${currentQuestId}"]`);
+    if (point) {
+        point.classList.remove("locked");
+        point.classList.add("completed");
+    }
 
+    markQuestCompleted(currentQuestId);
+
+    const nextQuestId = currentQuestId + 1;
+    const nextPoint = document.querySelector(`.map-point[data-quest="${nextQuestId}"]`);
+    if (nextPoint) {
+        nextPoint.classList.remove("locked");
+    }
+}
 questCompleteClose.addEventListener("click", () => {
     questCompleteModal.classList.remove("active");
     unlockNextQuest();
