@@ -359,3 +359,17 @@ body.map-page {
     background: #f1c40f;
     border-radius: 3px;
 }
+#questCompleteModal .modal-content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#nextMapBtn {
+    background: linear-gradient(145deg, #2ecc71, #27ae60);
+    color: #fff;
+}
+
+#nextMapBtn:hover {
+    background: linear-gradient(145deg, #3be084, #2ecc71);
+}

@@ -836,6 +836,15 @@ const MAPS = {
         }
     }
 };
+/* =========================================
+   ПЕРЕХОДЫ МЕЖДУ КАРТАМИ
+========================================= */
+const NEXT_MAP = {
+    1: "map2.html",
+    2: "map3.html",
+    3: "map4.html",
+    4: "../index.html" // после 4-й карты — на главную
+};
 
 const mapId = Number(document.body.dataset.map || 1);
 const QUESTS = MAPS[mapId] || MAPS[1];
@@ -1012,20 +1021,34 @@ function finishQuest() {
 questCompleteClose.addEventListener("click", () => {
     questCompleteModal.classList.remove("active");
     unlockNextQuest();
+
+    // Проверяем, все ли 4 квеста пройдены
+    const allCompleted = document.querySelectorAll(".map-point.completed").length === 4;
+    if (allCompleted) {
+        showNextMapButton();
+    }
 });
 
-function unlockNextQuest() {
-    const point = document.querySelector(`.map-point[data-quest="${currentQuestId}"]`);
-    if (point) {
-        point.classList.remove("locked");
-        point.classList.add("completed");
-    }
+function showNextMapButton() {
+    const modalContent = questCompleteModal.querySelector(".modal-content");
+    if (!modalContent) return;
 
-    const nextQuestId = currentQuestId + 1;
-    const nextPoint = document.querySelector(`.map-point[data-quest="${nextQuestId}"]`);
-    if (nextPoint) {
-        nextPoint.classList.remove("locked");
-    }
+    // не добавляем дважды
+    if (modalContent.querySelector("#nextMapBtn")) return;
+
+    const nextUrl = NEXT_MAP[mapId] || "../index.html";
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "nextMapBtn";
+    btn.className = "btn-submit";
+    btn.style.marginTop = "12px";
+    btn.textContent = mapId === 4 ? "Завершить путешествие" : "Перейти к следующей карте";
+
+    btn.addEventListener("click", () => {
+        window.location.href = nextUrl;
+    });
+
+    modalContent.appendChild(btn);
 }
 
 /* =========================================
@@ -1091,3 +1114,55 @@ if (infoBtn && infoPanel && infoPanelClose && mapTheoryText && mapTheoryTemplate
         }
     });
 }
+/* =========================================
+   СОХРАНЕНИЕ ПРОГРЕССА В LOCALSTORAGE
+========================================= */
+function progressKey() {
+    return `map${mapId}_progress`;
+}
+
+function loadProgress() {
+    try {
+        const raw = localStorage.getItem(progressKey());
+        return raw ? JSON.parse(raw) : { completed: [] };
+    } catch {
+        return { completed: [] };
+    }
+}
+
+function saveProgress(state) {
+    localStorage.setItem(progressKey(), JSON.stringify(state));
+}
+
+function markQuestCompleted(questId) {
+    const state = loadProgress();
+    if (!state.completed.includes(questId)) {
+        state.completed.push(questId);
+        saveProgress(state);
+    }
+}
+
+/* =========================================
+   ВОССТАНОВЛЕНИЕ ПРОГРЕССА ПРИ ЗАГРУЗКЕ
+========================================= */
+function restoreProgress() {
+    const state = loadProgress();
+    const completed = state.completed || [];
+
+    document.querySelectorAll(".map-point").forEach((point) => {
+        const qid = Number(point.dataset.quest);
+        if (completed.includes(qid)) {
+            point.classList.remove("locked");
+            point.classList.add("completed");
+        }
+    });
+
+    // Разблокируем следующий после максимального пройденного
+    const maxCompleted = completed.length ? Math.max(...completed) : 0;
+    const nextPoint = document.querySelector(`.map-point[data-quest="${maxCompleted + 1}"]`);
+    if (nextPoint) {
+        nextPoint.classList.remove("locked");
+    }
+}
+
+restoreProgress();
