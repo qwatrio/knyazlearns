@@ -337,3 +337,14 @@ body.home-page {
     transform: translateY(-2px);
     box-shadow: 0 5px 15px rgba(241, 196, 15, 0.4);
 }
+
+.nav-link.user-name {
+    color: #f1c40f;
+    font-weight: 700;
+    cursor: default;
+    pointer-events: none; /* чтобы не кликалось как ссылка */
+    padding: 8px 14px;
+    border: 1px solid rgba(241, 196, 15, 0.4);
+    border-radius: 20px;
+    background: rgba(241, 196, 15, 0.08);
+}

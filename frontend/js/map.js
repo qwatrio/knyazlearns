@@ -1177,5 +1177,80 @@ function restoreProgress() {
         nextPoint.classList.remove("locked");
     }
 }
+/* =========================================
+   ИМЯ ПОЛЬЗОВАТЕЛЯ В ШАПКЕ
+========================================= */
+function updateHeaderUser() {
+    const btn = document.getElementById("headerUserBtn");
+    if (!btn) return;
+
+    try {
+        const raw = localStorage.getItem("knyaz_user");
+        if (!raw) return;
+
+        const user = JSON.parse(raw);
+        if (user && user.username) {
+            btn.textContent = user.username;
+            btn.classList.remove("btn-login");
+            btn.classList.add("user-name");
+            btn.href = "#";
+            btn.title = "Вы вошли как " + user.username;
+        }
+    } catch {
+        // ignore
+    }
+}
+
+updateHeaderUser();
 
 restoreProgress();
+
+/* =========================================
+   ПЕРЕКЛЮЧАТЕЛЬ КАРТ (ДОСТУП ПО ПРОГРЕССУ)
+========================================= */
+const MAP_PAGES = {
+    1: "map.html",
+    2: "map2.html",
+    3: "map3.html",
+    4: "map4.html",
+};
+
+function isMapCompleted(id) {
+    try {
+        const raw = localStorage.getItem(`map${id}_progress`);
+        if (!raw) return false;
+        const state = JSON.parse(raw);
+        return Array.isArray(state.completed) && state.completed.length === 4;
+    } catch {
+        return false;
+    }
+}
+
+function initMapSwitcher() {
+    const switcher = document.getElementById("mapSwitcher");
+    if (!switcher) return;
+
+    const buttons = switcher.querySelectorAll(".map-switch-btn");
+
+    buttons.forEach((btn) => {
+        const target = Number(btn.dataset.targetMap);
+
+        // Текущая карта — активна и всегда доступна
+        if (target === mapId) {
+            btn.classList.add("active");
+            btn.disabled = false;
+        } else {
+            // Доступна, только если предыдущая карта полностью пройдена
+            const prevCompleted = target === 1 ? true : isMapCompleted(target - 1);
+            btn.disabled = !prevCompleted;
+        }
+
+        btn.addEventListener("click", () => {
+            if (btn.disabled) return;
+            if (target === mapId) return;
+            window.location.href = MAP_PAGES[target];
+        });
+    });
+}
+
+initMapSwitcher();

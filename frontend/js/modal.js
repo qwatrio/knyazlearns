@@ -1,11 +1,31 @@
 console.log('modal.js loaded');
 document.addEventListener('DOMContentLoaded', () => {
+    function updateHeaderUser() {
+    const btn = document.getElementById('openModalBtn');
+    if (!btn) return;
+
+    try {
+        const raw = localStorage.getItem('knyaz_user');
+        if (!raw) return;
+
+        const user = JSON.parse(raw);
+        if (user && user.username) {
+            btn.textContent = user.username;
+            btn.classList.remove('btn-login');
+            btn.classList.add('user-name');
+            btn.href = '#';
+            btn.title = 'Вы вошли как ' + user.username;
+        }
+    } catch {
+        // ignore
+    }
+}
     const modal = document.getElementById('anketaModal');
     const btnOpen1 = document.getElementById('openModalBtn');
     const btnOpen2 = document.getElementById('openModalLink');
     const btnClose = document.getElementById('closeModalBtn');
     const form = document.getElementById('anketaForm');
-
+    updateHeaderUser();
     // защита от null — если что-то не найдено, не падаем
     if (!modal || !btnOpen1 || !btnOpen2 || !btnClose) {
         console.warn('modal.js: не найдены элементы модального окна');
