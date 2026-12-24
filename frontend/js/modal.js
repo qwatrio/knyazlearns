@@ -39,31 +39,39 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // ---- Обработка отправки анкеты ----
     if (form) {
-        form.addEventListener('submit', (e) => {
-            console.log('submit intercepted');
-            e.preventDefault();
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
 
-            const data = {
-                username: form.username.value.trim(),
-                age: Number(form.age.value),
-                grade: form.grade.value,
-                login: form.login.value.trim(),
-                password: form.password.value,
-            };
+        const data = {
+            username: form.username.value.trim(),
+            age: Number(form.age.value),
+            grade: form.grade.value,
+            login: form.login.value.trim(),
+            password: form.password.value,
+        };
 
-            // Пока просто сохраняем в localStorage (позже заменим на fetch к API)
-            localStorage.setItem('knyaz_user', JSON.stringify({
-                username: data.username,
-                age: data.age,
-                grade: data.grade,
-                login: data.login,
-            }));
+        localStorage.setItem('knyaz_user', JSON.stringify({
+            username: data.username,
+            age: data.age,
+            grade: data.grade,
+            login: data.login,
+        }));
 
-            closeModal();
+        const gradeToMap = {
+            "8": "frontend/map.html",
+            "1course": "frontend/map.html",
+            "9": "frontend/map2.html",
+            "2course": "frontend/map2.html",
+            "10": "frontend/map3.html",
+            "3course": "frontend/map3.html",
+            "11": "frontend/map4.html",
+            "4course": "frontend/map4.html",
+        };
 
-            // Переход на карту
-            // Пока для 8 класса / 1 курса — map.html
-            window.location.href = 'frontend/map.html';
-        });
-    }
+        const target = gradeToMap[data.grade] || "frontend/map.html";
+
+        closeModal();
+        window.location.href = target;
+    });
+}
 });
